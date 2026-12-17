@@ -1,0 +1,21 @@
+{% set company = channel.getCompanyAddress %}
+{% set tax = getFunction('getCompanyTax') %}
+<footer id="footer">
+  <div class="wrap wamd-end">
+    <a class="wamd-logo" href="/"><img src="{{ asset_url }}logo.svg" alt="ومض" width="660" height="450"></a>
+    <nav aria-label="روابط المتجر">
+      {% for k, url in links %}<a href="{{ url }}">{{ labels[k] }}</a>{% endfor %}
+    </nav>
+    <a class="wamd-top" href="#nav">العودة للأعلى <span data-icon="up"></span></a>
+  </div>
+  <div class="wrap wm-legal">
+    {% for page in channel.getCmsPages %}
+      {% if page.status == 1 %}<a href="/page/{{ page.url_key ?? page.translate('ar').url_key }}">{{ page.page_title ?? page.translate('ar').page_title }}</a>{% endif %}
+    {% endfor %}
+    {% if company.phone_visibility == 0 and company.phone %}<a href="tel:{{ company.phone }}">اتصل بنا</a>{% endif %}
+    {% if company.email %}<a href="mailto:{{ company.email }}">البريد الإلكتروني</a>{% endif %}
+    {% if company.certificate_id %}<a href="https://eauthenticate.saudibusiness.gov.sa/certificate-details/{{ company.certificate_id }}">توثيق المتجر</a>{% endif %}
+    {% if tax.show_tax_no|default(0) == 1 %}<span>الرقم الضريبي {{ tax.tax_no }}</span>{% endif %}
+    <span>© {{ 'now'|date('Y') }} {{ getConfig('config.general.show-platform-message') == 0 ? channel.name : 'توسع' }}</span>
+  </div>
+</footer>

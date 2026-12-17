@@ -1,0 +1,3 @@
+{% for item in products %}
+  {% include 'products/list/card.twig' with {product: item.url_key ? item : item.product} %}
+{% endfor %}

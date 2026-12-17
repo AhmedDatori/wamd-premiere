@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+{% set asset_url = getFunction('assets') %}
+{% set storage_url = 'https://cdn.twsaa.com/' %}
+{% set lang = getFunction('locale') %}
+{% set channel = getFunction('getCurrentChannel') %}
+{% set links = {home:'/', watch:'/المشاهدة/39187', games:'/الألعاب/39189', ai:'/الذكاء-الاصطناعي/39188', all:'/products'} %}
+{% set labels = {home:'الرئيسية', watch:'المشاهدة', games:'الألعاب', ai:'الذكاء الاصطناعي', all:'كل المنتجات'} %}
+{% set key = category.id == 39187 ? 'watch' : (category.id == 39189 ? 'games' : (category.id == 39188 ? 'ai' : '')) %}
+{% set page_type = surface|default('native') %}
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#09090b">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <title>ومض | {% block title %}المتجر الرقمي{% endblock %}</title>
+  <link rel="icon" href="{{ asset_url }}favicon.svg">
+  <link rel="preload" href="{{ asset_url }}font/IBMPlexSansArabic-Medium.woff2" as="font" type="font/woff2" crossorigin>
+  {% if page_type == 'home' %}<link rel="preload" href="{{ asset_url }}font/Alexandria.woff2" as="font" type="font/woff2" crossorigin>{% endif %}
+  <link rel="stylesheet" href="{{ asset_url }}css/bootstrap-ar.min.css">
+  <link rel="stylesheet" href="{{ asset_url }}css/fonts.css">
+  <link rel="stylesheet" href="{{ asset_url }}css/front-fonts.css">
+  <link rel="stylesheet" href="https://twsaa.com/admin-themes/mbotiq/assets/vendor/toastr.min.css">
+  {% if page_type == 'native' %}
+    {% for file in ['ui','ar','app','custom','ui-custom','swiper-bundle.min'] %}
+      <link rel="stylesheet" href="{{ asset_url }}css/{{ file }}.css">
+    {% endfor %}
+    <link rel="stylesheet" href="{{ asset_url }}js/plugins/owlcarousel/assets/owl.carousel.min.css">
+    <link rel="stylesheet" href="{{ asset_url }}js/plugins/owlcarousel/assets/owl.theme.default.min.css">
+  {% endif %}
+  {% block head %}{% endblock %}
+  <link rel="stylesheet" href="{{ asset_url }}premiere.css">
+  <script src="{{ asset_url }}js/core/libraries/jquery.min.js"></script>
+  <script>
+    Number.prototype.toLocaleFixed = function(currency = '') {
+      return (currency + ' ' + this.toLocaleString(undefined,{minimumFractionDigits:2})).trim();
+    };
+    String.prototype.cleanPhone = function(){return this.replace(/[^0-9+]+/g,'')};
+    window.flashMessages = []; window.serverErrors = [];
+  </script>
+</head>
+<body class="rtl wamd-{{ page_type }}" data-surface="{{ page_type }}" data-assets="{{ asset_url }}">
+  <a class="skip" href="#content">انتقل إلى المحتوى</a>
+  <div id="app">
+    {% include 'layout/header.twig' %}
+    <main id="content" class="{{ page_type == 'native' ? 'wrap wm-native main-container-wrapper' : '' }}" tabindex="-1">
+      {% for method in ['getSuccess','getError','getWarning','getInfo'] %}
+        {% set msg = getFunction(method) %}
+        {% if msg %}<div class="wm-alert" role="status">{{ msg }}</div>{% endif %}
+      {% endfor %}
+      {% for err in getFunction('getErrorMessage')|default([]) %}
+        <div class="wm-alert" role="alert">{{ err }}</div>
+      {% endfor %}
+      {% block main_content %}{% endblock %}
+    </main>
+    {% include 'layout/footer.twig' %}
+    {% if not authUser %}{% include 'customers/session/popup.twig' %}{% endif %}
+  </div>
+  <div id="notice" role="status"></div>
+  {% if page_type == 'native' %}
+    <script src="{{ asset_url }}js/shop.js"></script>
+    <script src="{{ asset_url }}js/plugins/owlcarousel/owl.carousel.min.js"></script>
+    <script src="{{ asset_url }}js/core/libraries/swiper-bundle.min.js"></script>
+    <script src="{{ asset_url }}js/core/libraries/jquery-ui.min.js"></script>
+    <script src="{{ asset_url }}js/core/libraries/datepicker.min.js"></script>
+    <script src="{{ asset_url }}js/ui.js"></script>
+  {% endif %}
+  <script src="{{ asset_url }}js/plugins/popper/popper.min.js"></script>
+  <script src="{{ asset_url }}js/core/libraries/bootstrap.min.js"></script>
+  <script src="{{ asset_url }}js/core/libraries/toastr.min.js"></script>
+  {% if page_type == 'native' %}<script src="{{ asset_url }}js/core/libraries/bootstrap-select.min.js"></script>{% endif %}
+  {% block footer_scripts %}{% endblock %}
+  <script src="{{ asset_url }}wamd.js"></script>
+</body>
+</html>

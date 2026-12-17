@@ -1,0 +1,43 @@
+{% set active = page_type == 'home' ? 'home' : key %}
+{% set signed = authUser is defined and authUser %}
+{% set logo %}<a class="wamd-logo" href="/" aria-label="ومض، الرئيسية"><img src="{{ asset_url }}logo.svg" alt="ومض" width="660" height="450"></a>{% endset %}
+{% set primary %}{% for k in ['home','watch','games','ai'] %}<a href="{{ links[k] }}" {% if active == k %}aria-current="page"{% endif %}>{{ labels[k] }}</a>{% endfor %}{% endset %}
+<header id="nav" class="{{ page_type == 'home' ? 'wamd-overlay' : '' }}">
+  <div class="wrap wamd-bar">
+    {{ logo|raw }}
+    <nav aria-label="التنقل الرئيسي">{{ primary|raw }}</nav>
+    <div class="wamd-actions">
+      <button type="button" aria-label="البحث" data-popup="find" aria-haspopup="dialog" data-icon="search"></button>
+      {% if signed %}
+        <a href="/customer/account/wishlist" aria-label="المفضلة" data-icon="heart"></a>
+        <a href="/customer/account/profile" aria-label="حسابي" data-icon="user"></a>
+      {% else %}
+        <button type="button" data-toggle="modal" data-target="#customerLoginModal" aria-label="تسجيل الدخول إلى المفضلة" data-icon="heart"></button>
+        <button id="customerLogin" type="button" data-toggle="modal" data-target="#customerLoginModal" aria-label="تسجيل الدخول" data-icon="user"></button>
+      {% endif %}
+      <a href="/checkout/cart" class="top-links-cart" aria-label="سلة التسوق" data-icon="cart"><span class="wamd-count cart-count">{{ getFunction('cartItemsCount')|default(0) }}</span></a>
+      <button type="button" aria-label="فتح القائمة" aria-haspopup="dialog" data-action="menu" data-popup="menu" data-icon="menu"></button>
+    </div>
+  </div>
+</header>
+<dialog id="panel" class="sheet" aria-label="القائمة">
+  <div class="wamd-menu">
+    <div class="wamd-menu-head">{{ logo|raw }}<button aria-label="إغلاق" data-icon="x" data-dismiss-dialog></button></div>
+    <nav aria-label="قائمة المتجر">
+      {{ primary|raw }}<a href="/products">كل المنتجات</a>
+      {% if signed %}
+        <a href="/customer/account/orders">طلباتي</a><a href="/customer/account/profile">حسابي</a>
+      {% else %}<button type="button" class="wm-access" data-dismiss-dialog data-toggle="modal" data-target="#customerLoginModal">تسجيل الدخول</button>{% endif %}
+    </nav>
+  </div>
+</dialog>
+<dialog id="find" aria-label="بحث المنتجات">
+  <div class="ds-search">
+    <div class="ds-top">البحث في المنتجات<button class="ds-icon" data-icon="x" data-dismiss-dialog aria-label="إغلاق"></button></div>
+    <div class="ds-field">
+      <span data-icon="search"></span>
+      <input id="wm-query" type="text" inputmode="search" dir="auto" placeholder="ابحث عن لعبة أو اشتراك" aria-label="بحث" autocomplete="off">
+    </div>
+    <div id="wm-matches" aria-live="polite"></div>
+  </div>
+</dialog>

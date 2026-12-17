@@ -1,0 +1,22 @@
+<section id="catalog" class="wrap wc-collection {{ key ? 'wc-feature' : '' }}" data-feed="{% if category.url_path %}{{ route('shop.productOrCategory.load', '') }}/{{ category.url_path|trim('/') }}{% else %}{{ route('shop.productOrCategory.load','products') }}{% endif %}">
+  {% if key %}<img class="wc-mast" src="{{ asset_url }}hero-{{ key }}.webp" alt="">{% endif %}
+  <a class="wc-back" href="/"><span data-icon="arrow-right"></span> الرئيسية</a>
+  <div class="wc-head">
+    <h1>{{ category.name|default('كل المنتجات') }}</h1>
+    <label class="wc-sort"><span data-icon="sort"></span>
+      <select aria-label="ترتيب المنتجات" id="wm-sort">
+        <option value="">ترتيب حسب</option>
+        <option value="asc">الأقل سعرًا</option>
+        <option value="desc">الأعلى سعرًا</option>
+      </select>
+    </label>
+  </div>
+  <div class="wc-filters">
+    {% for k in ['all','watch','games','ai'] %}
+      <a href="{{ links[k] }}" {% if key|default('all') == k %}aria-current="page"{% endif %}>{{ labels[k] }}</a>
+    {% endfor %}
+  </div>
+  <div id="load_data" class="wc-products"></div>
+  <div class="wm-results" role="status"></div>
+  <button type="button" class="wm-more" hidden>عرض المزيد</button>
+</section>

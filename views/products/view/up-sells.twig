@@ -1,0 +1,6 @@
+{% if product.up_sells|length > 0 %}
+  <div class="attached-products-wrapper">
+    <h2 class="title">قد يعجبك أيضًا</h2>
+    <div class="wc-products">{% for item in product.up_sells %}{% include 'products/list/card.twig' with {product:item.url_key ? item : item.product} %}{% endfor %}</div>
+  </div>
+{% endif %}

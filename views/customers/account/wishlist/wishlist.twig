@@ -1,0 +1,25 @@
+{% extends 'layout/main.twig' %}
+{% set surface='collection' %}
+{% block title %}المفضلة{% endblock %}
+{% block main_content %}
+  <section id="catalog" class="wrap wc-collection">
+    <a class="wc-back" href="/">الرئيسية</a>
+    <div class="wc-head"><h1>المفضلة</h1></div>
+    {% if items|length > 0 %}
+      <div class="wc-products">
+        {% for item in items %}
+          <article class="wc-card">
+            <a class="wc-art" href="/{{ item.product.url_key }}"><img alt="{{ item.product.name }}" src="{{ item.product.base_image_url }}"></a>
+            <div class="wc-meta">
+              <h3><a href="/{{ item.product.url_key }}"><bdi>{{ item.product.name }}</bdi></a></h3>
+              <a class="wm-fav saved" href="/customer/wishlist/remove/{{ item.id }}" aria-label="إزالة من المفضلة" data-icon="heart"></a>
+            </div>
+            <a class="wm-move" href="/customer/wishlist/move/{{ item.id }}">نقل إلى السلة <span data-icon="bag"></span></a>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="wc-empty"><span data-icon="heart"></span><h2>المفضلة فارغة</h2><a href="/products">تصفّح المنتجات</a></div>
+    {% endif %}
+  </section>
+{% endblock %}

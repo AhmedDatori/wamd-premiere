@@ -1,0 +1,27 @@
+{% set id = product.product_id|default(product.id) %}
+{% set photo = product.product.base_image_url|default(product.base_image_url) %}
+{% set href = '/' ~ product.url_key|trim('/') %}
+<article class="wc-card" data-product-id="{{ id }}">
+  <a href="{{ href }}" class="wc-art" data-title="{{ product.name }}"><img alt="{{ product.name }}" loading="lazy" src="{{ photo|default(asset_url ~ 'favicon.svg') }}"></a>
+  <div class="wc-meta">
+    <h3><a href="{{ href }}"><bdi>{{ product.name }}</bdi></a></h3>
+    {% if authUser and id %}
+      <a href="{{ route('customer.wishlist.add', id) }}" aria-label="المفضلة" data-icon="heart" class="wm-fav {{ product.wishlist_product ? 'saved' : '' }}"></a>
+    {% else %}
+      <button type="button" data-toggle="modal" data-target="#customerLoginModal" aria-label="تسجيل الدخول إلى المفضلة" data-icon="heart"></button>
+    {% endif %}
+  </div>
+  <div class="wc-buy">
+    <div>{{ product.html_price|raw }}</div>
+    {% if product.saleable and id and product.type in ['digital', 'downloadable', 'simple'] %}
+      <form method="post" action="{{ route('cart.add', id) }}" data-cart="{{ route('cart.addition','') }}/{{ id }}">
+        <input type="hidden" name="_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="product_id" value="{{ id }}">
+        <input type="hidden" name="quantity" value="1">
+        <button type="submit" data-icon="bag" aria-label="أضف إلى السلة، {{ product.name }}"></button>
+      </form>
+    {% else %}
+      <a href="{{ href }}" class="wm-detail" data-icon="arrow-left" aria-label="تفاصيل {{ product.name }}"></a>
+    {% endif %}
+  </div>
+</article>

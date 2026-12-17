@@ -1,0 +1,48 @@
+<div class="modal fade" id="customerLoginModal" tabindex="-1" role="dialog" aria-labelledby="wm-signin" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header"><h2 id="wm-signin">تسجيل الدخول</h2><button class="close" type="button" aria-label="إغلاق" data-dismiss="modal">×</button></div>
+      <div class="modal-body">
+        {% set email = getConfig('config.customers.enable-login-with-email') == 1 %}
+        {% set phone = getConfig('config.customers.enable-login-with-phone') == 1 or not email %}
+        <form id="loginForm" method="post" action="{{ route('customer.session.popup') }}">
+          {{ csrf_field() }}
+          <label for="wm-identity">{{ phone and email ? 'رقم الجوال أو البريد الإلكتروني' : (phone ? 'رقم الجوال' : 'البريد الإلكتروني') }}</label>
+          <input required id="wm-identity" autocomplete="username" type="{{ phone ? (email ? 'text' : 'tel') : 'email' }}" dir="ltr">
+          <div id="wm-code" hidden>
+            <label for="wm-otp">رمز التحقق</label>
+            <input id="wm-otp" type="text" name="otp" disabled autocomplete="one-time-code" inputmode="numeric" dir="ltr">
+          </div>
+          <p role="alert"></p>
+          <button type="submit" class="btn btn-primary" id="loginSubmit">متابعة</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(() => {
+  const form=document.querySelector('#loginForm'), identity=form.querySelector('#wm-identity'), otp=form.querySelector('#wm-otp');
+  const msg=form.querySelector('[role=alert]'), button=form.querySelector('button');
+  identity.oninput=()=>{otp.disabled=true;otp.value='';otp.parentNode.hidden=true;button.textContent='متابعة';};
+  form.onsubmit=async e=>{
+    e.preventDefault();
+    if(button.disabled) return;
+    msg.textContent='';button.disabled=true;
+    try {
+      const data=new FormData(form);
+      const raw=identity.value.trim();
+      const phone=raw.replace(/[٠-٩۰-۹]/g,c=>c.charCodeAt(0)&15).replace(/[\s()-]/g,'').replace(/^(?:00966|966|0)?(5\d{8})$/,'+966$1');
+      data.set('phone',raw.includes('@')?'':phone);
+      data.set('email',raw.includes('@')?raw:'');
+      const r=await fetch(form.action,{method:'POST',body:data,headers:{Accept:'application/json','X-Requested-With':'XMLHttpRequest'}});
+      const json=await r.json(), status=json.data||json;
+      if(r.ok && status.redirect===true) return location.reload();
+      if(r.ok && status.success===true) {
+        otp.disabled=false;otp.required=true;otp.parentNode.hidden=false;otp.focus();button.textContent='تأكيد الرمز';
+      } else msg.textContent=status.error||json.message||'تحقّق من البيانات وحاول مرة أخرى.';
+    }catch{msg.textContent='تعذّر تسجيل الدخول الآن. حاول مرة أخرى.';}
+    finally{button.disabled=false;}
+  };
+})();
+</script>

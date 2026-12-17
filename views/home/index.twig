@@ -1,0 +1,47 @@
+{% extends 'layout/main.twig' %}
+{% set surface = 'home' %}
+{% block title %}المتجر الرقمي{% endblock %}
+{% block main_content %}
+<div id="home-stage">
+      <section class="premiere" aria-label="عروض ومض" aria-roledescription="شرائح">
+        <div class="pm-screen" aria-hidden="true">
+          <picture class="pm-still is-on">
+            <source media="(max-width:740px)" srcset="{{ asset_url }}mobile-watch.webp">
+            <img src="{{ asset_url }}hero-watch.webp" alt="" fetchpriority="high">
+          </picture>
+        </div>
+        <div class="wrap pm-shell">
+          <div class="pm-copy" aria-live="polite" aria-atomic="true">
+            <div class="pm-brand"><i class="pm-beam"></i><span>متجر ومض الرقمي</span></div>
+            <h1>شاهد<span>.</span> العب<span>.</span> ابتكر<span>.</span></h1>
+            <p>اشتراكات المشاهدة والألعاب وأدوات الذكاء الاصطناعي،<br> كلّها في مكان واحد.</p>
+            <a class="pm-cta" href="{{ links.all }}"><span>تسوّق الآن</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7 7-7-7 7-7"/></svg></a>
+          </div>
+          <div class="pm-controls">
+            <div class="pm-switch" dir="ltr">
+              <button type="button" class="pm-prev" aria-label="الشريحة السابقة"></button>
+              <div class="pm-steps" role="group" aria-label="اختر الشريحة">
+                <button aria-current="true" aria-label="متجر ومض"></button>
+                <button aria-label="الألعاب"></button>
+                <button aria-label="الذكاء الاصطناعي"></button>
+              </div>
+              <button type="button" class="pm-next" aria-label="الشريحة التالية"></button>
+            </div>
+            <button type="button" class="pm-audio" aria-label="موسيقى ومض" aria-pressed="false"></button>
+          </div>
+        </div>
+      </section>
+      <section class="wrap pm-categories" aria-labelledby="pm-title">
+        <div class="pm-heading">
+          <h2 id="pm-title">تسوّق حسب القسم</h2>
+          <a href="{{ links.all }}">كل المنتجات <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7 7-7-7 7-7"/></svg></a>
+        </div>
+        <div class="pm-worlds">
+          <a href="{{ links.watch }}"><img width="960" height="960" src="{{ asset_url }}poster-01.webp" alt="المشاهدة"></a>
+          <a href="{{ links.games }}"><img width="960" height="960" src="{{ asset_url }}poster-02.webp" alt="الألعاب"></a>
+          <a href="{{ links.ai }}"><img width="960" height="960" src="{{ asset_url }}poster-03.webp" alt="الذكاء الاصطناعي"></a>
+        </div>
+      </section>
+    </div>
+    {% include 'home/featured.twig' %}
+{% endblock %}
